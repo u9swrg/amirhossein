@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> امیرحسین علینژاد | علاقه‌مندی‌ها</title>
+    <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --fg-primary: #f5f5f5;
+            --fg-muted: #888888;
+            --accent: #c41e3a;
+            --accent-light: #ff2d55;
+            --card-bg: #151515;
+            --border: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-primary);
+            color: var(--fg-primary);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 1.5rem 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--fg-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--fg-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--fg-primary);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-label {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .page-desc {
+            color: var(--fg-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Interests Section */
+        .interests-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .interest-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .interest-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .interest-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .interest-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .interest-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .interest-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), #8b0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+
+        .interest-card:hover .interest-icon {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .interest-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--fg-primary);
+        }
+
+        .interest-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .interest-desc {
+            color: var(--fg-muted);
+            line-height: 1.7;
+            margin-bottom: 1rem;
+        }
+
+        .interest-level {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .interest-level-label {
+            font-size: 0.8rem;
+            color: var(--fg-muted);
+        }
+
+        .interest-level-bar {
+            flex: 1;
+            height: 4px;
+            background: var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .interest-level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 1s ease;
+        }
+
+        /* Hobbies Section */
+        .hobbies-section {
+            background: var(--bg-secondary);
+            padding: 6rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 900;
+        }
+
+        .hobbies-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hobbies-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .hobby-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1rem 2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hobby-item:hover {
+            border-color: var(--accent);
+            background: rgba(196, 30, 58, 0.1);
+            color: var(--accent);
+        }
+
+        .hobby-item.active {
+            background: linear-gradient(135deg, var(--accent), #8b0000);
+            border-color: var(--accent);
+            color: var(--fg-primary);
+        }
+
+        /* Selected Hobby Detail */
+        .hobby-detail {
+            max-width: 800px;
+            margin: 3rem auto 0;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            display: none;
+        }
+
+        .hobby-detail.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hobby-detail h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+
+        .hobby-detail p {
+            color: var(--fg-muted);
+            line-height: 1.8;
+        }
+
+        /* Books Section */
+        .books-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .book-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .book-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .book-cover {
+            width: 100%;
+            aspect-ratio: 2/3;
+            background: linear-gradient(135deg, #1a1a1a, #0d0d0d);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid var(--border);
+        }
+
+        .book-cover svg {
+            width: 40px;
+            height: 40px;
+            stroke: var(--accent);
+            opacity: 0.5;
+        }
+
+        .book-title {
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .book-author {
+            color: var(--fg-muted);
+            font-size: 0.875rem;
+        }
+
+        /* Add Interest Form */
+        .add-interest-section {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .add-interest-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+        }
+
+        .add-interest-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--fg-primary);
+            padding: 1rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent), #8b0000);
+            color: var(--fg-primary);
+            border: none;
+            padding: 1rem 3rem;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.98);
+            z-index: 99;
+            padding: 6rem 2rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: var(--fg-primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--fg-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">امیرحسین علینژاد</a>
+            <ul class="nav-links">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="goals.html">اهداف و آرزوها</a></li>
+                <li><a href="skills.html">تخصص‌ها</a></li>
+                <li><a href="gallery.html">گالری</a></li>
+                <li><a href="interests.html" class="active">علاقه‌مندی‌ها</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle" aria-label="منو">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="goals.html">اهداف و آرزوها</a>
+        <a href="skills.html">تخصص‌ها</a>
+        <a href="gallery.html">گالری</a>
+        <a href="interests.html">علاقه‌مندی‌ها</a>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <span class="page-label">علایق</span>
+        <h1 class="page-title">علاقه‌مندی‌ها</h1>
+        <p class="page-desc">چیزهایی که در زندگی شخصی و حرفه‌ای من معنا و ارزش ایجاد می‌کنند.</p>
+    </header>
+
+    <!-- Interests Section -->
+    <main class="interests-section">
+        <div class="interests-grid" id="interestsGrid">
+            <!-- Interests will be rendered here -->
+        </div>
+    </main>
+
+    <!-- Hobbies Section -->
+    <section class="hobbies-section">
+        <div class="section-header">
+            <span class="section-label">سرگرمی</span>
+            <h2 class="section-title">فعالیت‌های تفریحی</h2>
+        </div>
+        <div class="hobbies-container">
+            <div class="hobbies-list" id="hobbiesList">
+                <!-- Hobbies will be rendered here -->
+            </div>
+            <div class="hobby-detail" id="hobbyDetail">
+                <!-- Hobby detail will be shown here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section class="books-section">
+        <div class="section-header">
+            <span class="section-label">کتابخانه</span>
+            <h2 class="section-title">کتاب‌های مورد علاقه</h2>
+        </div>
+        <div class="books-grid" id="booksGrid">
+            <!-- Books will be rendered here -->
+        </div>
+    </section>
+
+    <!-- Add Interest Form -->
+    <section class="add-interest-section">
+        <div class="add-interest-card">
+            <h3>افزودن علاقه‌مندی جدید</h3>
+            <form id="interestForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="interestTitle">عنوان</label>
+                        <input type="text" id="interestTitle" required placeholder="مثال: عکاسی">
+                    </div>
+                    <div class="form-group">
+                        <label for="interestLevel">سطح علاقه (۱۰۰-۰)</label>
+                        <input type="number" id="interestLevel" min="0" max="100" value="50">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="interestDesc">توضیحات</label>
+                    <textarea id="interestDesc" required placeholder="چرا به این علاقه‌مندید؟"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">افزودن</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="goals.html">اهداف</a>
+            <a href="skills.html">تخصص‌ها</a>
+            <a href="gallery.html">گالری</a>
+            <a href="interests.html">علاقه‌مندی‌ها</a>
+        </div>
+        <p style="color: var(--fg-muted);">تمامی حقوق محفوظ است -  امیرحسین علینژاد 1405</p>
+    </footer>
+
+    <script>
+        // Database Key
+        const DB_KEY = 'personalSiteDB';
+
+        // Default Interests Data
+        const defaultInterests = [
+            {
+                id: 1,
+                title: 'هوش مصنوعی',
+                desc: 'پژوهش و توسعه سیستم‌های هوشمند که می‌توانند زندگی انسان‌ها را بهتر کنند.',
+                level: 95,
+                icon: 'brain'
+            },
+            {
+                id: 2,
+                title: 'علوم شناختی',
+                desc: 'درک نحوه کارکرد ذهن انسان و ارتباط آن با ماشین‌های هوشمند.',
+                level: 90,
+                icon: 'psychology'
+            },
+            {
+                id: 3,
+                title: 'فلسفه علم',
+                desc: 'تامل در مبانی علمی و فلسفی پژوهش‌های انجام شده.',
+                level: 85,
+                icon: 'philosophy'
+            },
+            {
+                id: 4,
+                title: 'آموزش',
+                desc: 'انتقال دانش و تجربیات به نسل جدید پژوهشگران.',
+                level: 95,
+                icon: 'teach'
+            },
+            {
+                id: 5,
+                title: 'نوآوری',
+                desc: 'ایجاد راه‌حل‌های خلاقانه برای مشکلات پیچیده.',
+                level: 88,
+                icon: 'innovation'
+            },
+            {
+                id: 6,
+                title: 'مسافرت',
+                desc: 'کشف فرهنگ‌های جدید و الهام گرفتن از تجربیات متفاوت.',
+                level: 75,
+                icon: 'travel'
+            }
+        ];
+
+        const defaultHobbies = [
+            { id: 1, name: 'شطرنج', detail: 'شطرنج بازی می‌کنم برای تقویت تفکر استراتژیک. هر هفته حداقل چند بازی آنلاین دارم.' },
+            { id: 2, name: 'کوهنوردی', detail: 'صعود به قله‌های بلند، هر سال حداقل دو بار سفر کوهنوردی برنامه‌ریزی می‌کنم.' },
+            { id: 3, name: 'عکاسی', detail: 'عکاسی منظره و معماری، مجموعه‌ای از عکس‌ها از سفرهایم دارم.' },
+            { id: 4, name: 'موسیقی کلاسیک', detail: 'گوش دادن به آثار بتهوون و باخ در اوقات فراغت.' },
+            { id: 5, name: 'باغبانی', detail: 'نگهداری از گل‌ها و گیاهان در باغچه شخصی، فعالیتی آرامش‌بخش.' },
+            { id: 6, name: 'آشپزی', detail: 'پخت غذاهای سنتی ایرانی، به خصوص غذاهای شمالی.' }
+        ];
+
+        const defaultBooks = [
+            { id: 1, title: 'تفکر سریع و کند', author: 'دنیل کانمن' },
+            { id: 2, title: 'زندگی ۳.۰', author: 'مکس تگمارک' },
+            { id: 3, title: 'سوپراینتیلیجنس', author: 'نیک بوستروم' },
+            { id: 4, title: 'جهان به عنوان اراده و تصور', author: 'شوپنهاور' },
+            { id: 5, title: 'تاریخچه زمان', author: 'استیون هاوکینگ' },
+            { id: 6, title: 'خودگرایی', author: 'یووال نوح هراری' }
+        ];
+
+        // Icon SVGs
+        const iconSVGs = {
+            brain: '<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09z"/></svg>',
+            psychology: '<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 001.5-.189m-1.5.189a6.01 6.01 0 01-1.5-.189m3.75 7.478a12.06 12.06 0 01-4.5 0m3.75 2.383a14.406 14.406 0 01-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 10-7.517

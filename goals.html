@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> امیرحسین علینژاد | اهداف و آرزوها</title>
+    <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --fg-primary: #f5f5f5;
+            --fg-muted: #888888;
+            --accent: #c41e3a;
+            --accent-light: #ff2d55;
+            --card-bg: #151515;
+            --border: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-primary);
+            color: var(--fg-primary);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 1.5rem 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--fg-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--fg-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--fg-primary);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-label {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .page-desc {
+            color: var(--fg-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        .tabs-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--fg-muted);
+            padding: 1rem 2rem;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--accent);
+            color: var(--fg-primary);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, var(--accent), #8b0000);
+            border-color: var(--accent);
+            color: var(--fg-primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Goals Timeline */
+        .timeline {
+            position: relative;
+            padding-right: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), transparent);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 3rem;
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.5s ease;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            right: -3rem;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translateX(-5px);
+        }
+
+        .timeline-year {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            color: var(--fg-muted);
+            line-height: 1.8;
+        }
+
+        .timeline-progress {
+            margin-top: 1rem;
+            height: 4px;
+            background: var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 1s ease;
+        }
+
+        /* Dreams Grid */
+        .dreams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .dream-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dream-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--accent);
+            transform: scaleY(0);
+            transition: transform 0.4s ease;
+        }
+
+        .dream-card:hover::before {
+            transform: scaleY(1);
+        }
+
+        .dream-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+        }
+
+        .dream-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent), #8b0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .dream-icon svg {
+            width: 30px;
+            height: 30px;
+            stroke: var(--fg-primary);
+        }
+
+        .dream-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .dream-desc {
+            color: var(--fg-muted);
+            line-height: 1.8;
+        }
+
+        .dream-status {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.5rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 2rem;
+        }
+
+        .dream-status.in-progress {
+            background: rgba(196, 30, 58, 0.2);
+            color: var(--accent);
+        }
+
+        .dream-status.future {
+            background: rgba(136, 136, 136, 0.2);
+            color: var(--fg-muted);
+        }
+
+        /* Add Goal Form */
+        .add-goal-section {
+            background: var(--bg-secondary);
+            padding: 3rem;
+            margin-top: 3rem;
+            border: 1px solid var(--border);
+        }
+
+        .add-goal-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--fg-primary);
+            padding: 1rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent), #8b0000);
+            color: var(--fg-primary);
+            border: none;
+            padding: 1rem 3rem;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.98);
+            z-index: 99;
+            padding: 6rem 2rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: var(--fg-primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--fg-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs-nav {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                width: 100%;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">امیرحسین علینژاد </a>
+            <ul class="nav-links">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="goals.html" class="active">اهداف و آرزوها</a></li>
+                <li><a href="skills.html">تخصص‌ها</a></li>
+                <li><a href="gallery.html">گالری</a></li>
+                <li><a href="interests.html">علاقه‌مندی‌ها</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle" aria-label="منو">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="goals.html">اهداف و آرزوها</a>
+        <a href="skills.html">تخصص‌ها</a>
+        <a href="gallery.html">گالری</a>
+        <a href="interests.html">علاقه‌مندی‌ها</a>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <span class="page-label">مسیر زندگی</span>
+        <h1 class="page-title">اهداف و آرزوها</h1>
+        <p class="page-desc">رویاها و اهداف من برای آینده‌ای بهتر، برای خودم و برای جامعه‌ای که در آن زندگی می‌کنم.</p>
+    </header>
+
+    <!-- Tabs Container -->
+    <main class="tabs-container">
+        <div class="tabs-nav">
+            <button class="tab-btn active" data-tab="goals">اهداف</button>
+            <button class="tab-btn" data-tab="dreams">آرزوها</button>
+            <button class="tab-btn" data-tab="add">افزودن هدف جدید</button>
+        </div>
+
+        <!-- Goals Tab -->
+        <div class="tab-content active" id="goals-tab">
+            <div class="timeline" id="goalsTimeline">
+                <!-- Goals will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Dreams Tab -->
+        <div class="tab-content" id="dreams-tab">
+            <div class="dreams-grid" id="dreamsGrid">
+                <!-- Dreams will be rendered here -->
+            </div>
+        </div>
+
+        <!-- Add Goal Tab -->
+        <div class="tab-content" id="add-tab">
+            <div class="add-goal-section">
+                <h3>افزودن هدف جدید</h3>
+                <form id="goalForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="goalTitle">عنوان هدف</label>
+                            <input type="text" id="goalTitle" required placeholder="مثال: یادگیری زبان ژاپنی">
+                        </div>
+                        <div class="form-group">
+                            <label for="goalYear">سال هدف‌گذاری</label>
+                            <input type="number" id="goalYear" required placeholder="۱۴۰۳">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="goalDesc">توضیحات</label>
+                        <textarea id="goalDesc" required placeholder="توضیحات کامل هدف..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="goalProgress">پیشرفت (درصد)</label>
+                            <input type="number" id="goalProgress" min="0" max="100" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="goalType">نوع</label>
+                            <select id="goalType">
+                                <option value="goal">هدف</option>
+                                <option value="dream">آرزو</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="submit-btn">ذخیره هدف</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="goals.html">اهداف</a>
+            <a href="skills.html">تخصص‌ها</a>
+            <a href="gallery.html">گالری</a>
+            <a href="interests.html">علاقه‌مندی‌ها</a>
+        </div>
+        <p style="color: var(--fg-muted);">تمامی حقوق محفوظ است -  امیرحسین علینژاد 1405</p>
+    </footer>
+
+    <script>
+        // Database
+        const DB_KEY = 'personalSiteDB';
+        
+        // Default Data
+        const defaultGoals = [
+            {
+                id: 1,
+                title: 'تاسیس آزمایشگاه هوش مصنوعی',
+                year: ۱۴۰۰,
+                desc: 'ایجاد یک مرکز پژوهشی پیشرو در حوزه هوش مصنوعی با تمرکز بر کاربردهای پزشکی.',
+                progress: 85,
+                type: 'goal'
+            },
+            {
+                id: 2,
+                title: 'انتشار کتاب درسی هوش مصنوعی',
+                year: ۱۴۰۱,
+                desc: 'نوشتن و انتشار یک کتاب جامع برای دانشجویان مقطع کارشناسی.',
+                progress: 100,
+                type: 'goal'
+            },
+            {
+                id: 3,
+                title: 'راه‌اندازی دوره آنلاین',
+                year: ۱۴۰۲,
+                desc: 'طراحی و اجرای دوره‌های آموزشی آنلاین برای علاقه‌مندان به یادگیری ماشین.',
+                progress: 60,
+                type: 'goal'
+            },
+            {
+                id: 4,
+                title: 'همکاری با صنایع پزشکی',
+                year: ۱۴۰۳,
+                desc: 'پروژه مشترک با بیمارستان‌ها برای تشخیص هوشمند بیماری‌ها.',
+                progress: 30,
+                type: 'goal'
+            }
+        ];
+
+        const defaultDreams = [
+            {
+                id: 1,
+                title: 'کمک به آموزش رایگان برای همه',
+                desc: 'ایجاد بستری که هر کسی در هر نقطه ایران بتواند به آموزش با کیفیت دسترسی داشته باشد.',
+                status: 'in-progress'
+            },
+            {
+                id: 2,
+                title: 'پرورش نسل جدید پژوهشگران',
+                desc: 'مربی‌گری و هدایت ۱۰۰۰ محقق جوان تا سال ۱۴۱۰.',
+                status: 'in-progress'
+            },
+            {
+                id: 3,
+                title: 'ایران به عنوان قطب فناوری منطقه',
+                desc: 'مشارکت در تبدیل ایران به قطب فناوری و نوآوری در خاورمیانه.',
+                status: 'future'
+            },
+            {
+                id: 4,
+                title: 'هوش مصنوعی اخلاقی',
+                desc: 'توسعه سیستم‌های هوشمند که با ارزش‌های انسانی همسو هستند.',
+                status: 'in-progress'
+            }
+        ];
+
+        // Initialize Database
+        function initDatabase() {
+            let db = localStorage.getItem(DB_KEY);
+            if (!db) {
+                const initialData = {
+                    goals: defaultGoals,
+                    dreams: defaultDreams
+                };
+                localStorage.setItem(DB_KEY, JSON.stringify(initialData));
+                return initialData;
+            }
+            return JSON.parse(db);
+        }
+
+        // Save to Database
+        function saveDatabase(data) {
+            localStorage.setItem(DB_KEY, JSON.stringify(data));
+        }
+
+        // Render Goals
+        function renderGoals() {
+            const db = initDatabase();
+            const container = document.getElementById('goalsTimeline');
+            
+            container.innerHTML = db.goals.map((goal, index) => `
+                <div class="timeline-item" style="transition-delay: ${index * 100}ms">
+                    <div class="timeline-year">${goal.year}</div>
+                    <h3 class="timeline-title">${goal.title}</h3>
+                    <p class="timeline-desc">${goal.desc}</p>
+                    <div class="timeline-progress">
+                        <div class="timeline-progress-bar" style="width: ${goal.progress}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Trigger animations
+            setTimeout(() => {
+                document.querySelectorAll('.timeline-item').forEach(item => {
+                    item.classList.add('visible');
+                });
+            }, 100);
+        }
+
+        // Render Dreams
+        function renderDreams() {
+            const db = initDatabase();
+            const container = document.getElementById('dreamsGrid');
+            
+            const icons = [
+                '<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>',
+                '<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>',
+                '<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 008.716-6.747M12 21a9.004 9.004 0 01-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 017.843 4.582M12 3a8.997 8.997 0 00-7.843 4.582m15.686 0A11.953 11.953 0 0112 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0121 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0112 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 013 12c0-1.605.42-3.113 1.157-4.418"/></svg>',
+                '<svg fill="none" viewBox="0 0 24 24" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>'
+            ];
+            
+            container.innerHTML = db.dreams.map((dream, index) => `
+                <div class="dream-card">
+                    <div class="dream-icon">${icons[index % icons.length]}</div>
+                    <h3 class="dream-title">${dream.title}</h3>
+                    <p class="dream-desc">${dream.desc}</p>
+                    <span class="dream-status ${dream.status}">${dream.status === 'in-progress' ? 'در حال پیشرفت' : 'برای آینده'}</span>
+                </div>
+            `).join('');
+        }
+
+        // Tab Switching
+        function initTabs() {
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const tabId = btn.dataset.tab;
+                    
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    btn.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                    
+                    if (tabId === 'goals') {
+                        renderGoals();
+                    } else if (tabId === 'dreams') {
+                        renderDreams();
+                    }
+                });
+            });
+        }
+
+        // Form Submission
+        function initForm() {
+            const form = document.getElementById('goalForm');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const db = initDatabase();
+                const newGoal = {
+                    id: Date.now(),
+                    title: document.getElementById('goalTitle').value,
+                    year: document.getElementById('goalYear').value,
+                    desc: document.getElementById('goalDesc').value,
+                    progress: parseInt(document.getElementById('goalProgress').value) || 0,
+                    type: document.getElementById('goalType').value
+                };
+                
+                if (newGoal.type === 'goal') {
+                    db.goals.push(newGoal);
+                } else {
+                    db.dreams.push({
+                        id: newGoal.id,
+                        title: newGoal.title,
+                        desc: newGoal.desc,
+                        status: 'in-progress'
+                    });
+                }
+                
+                saveDatabase(db);
+                form.reset();
+                alert('هدف با موفقیت ذخیره شد!');
+            });
+        }
+
+        // Mobile Menu
+        function initMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initDatabase();
+            initTabs();
+            initForm();
+            initMobileMenu();
+            renderGoals();
+        });
+    </script>
+</body>
+</html>

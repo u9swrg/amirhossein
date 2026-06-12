@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> امیرحسین علینژاد | تخصص‌ها</title>
+    <link href="https://cdn.tailwindcss.com" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@200;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --fg-primary: #f5f5f5;
+            --fg-muted: #888888;
+            --accent: #c41e3a;
+            --accent-light: #ff2d55;
+            --card-bg: #151515;
+            --border: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background: var(--bg-primary);
+            color: var(--fg-primary);
+            min-height: 100vh;
+        }
+
+        /* Navigation */
+        .nav-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.95);
+            padding: 1.5rem 0;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 900;
+            font-size: 1.5rem;
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--fg-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--fg-primary);
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--fg-primary);
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 10rem 2rem 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(196, 30, 58, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .page-label {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .page-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .page-desc {
+            color: var(--fg-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        /* Skills Section */
+        .skills-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 6rem;
+        }
+
+        .skills-categories {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .category-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--fg-muted);
+            padding: 0.75rem 1.5rem;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            border-color: var(--accent);
+            color: var(--accent);
+            background: rgba(196, 30, 58, 0.1);
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .skill-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .skill-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s ease;
+        }
+
+        .skill-card:hover::after {
+            transform: scaleX(1);
+        }
+
+        .skill-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .skill-level {
+            font-size: 0.875rem;
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: var(--border);
+            margin-bottom: 1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            transition: width 1.5s ease;
+            width: 0;
+        }
+
+        .skill-desc {
+            color: var(--fg-muted);
+            font-size: 0.9rem;
+            line-height: 1.7;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: rgba(196, 30, 58, 0.1);
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Certifications */
+        .certifications {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            background: var(--bg-secondary);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 900;
+        }
+
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .cert-card:hover {
+            border-color: var(--accent);
+        }
+
+        .cert-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent), #8b0000);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .cert-icon svg {
+            width: 24px;
+            height: 24px;
+            stroke: var(--fg-primary);
+        }
+
+        .cert-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .cert-info p {
+            color: var(--fg-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Add Skill Form */
+        .add-skill-section {
+            max-width: 800px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .add-skill-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            padding: 2rem;
+        }
+
+        .add-skill-card h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            color: var(--fg-primary);
+            padding: 1rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, var(--accent), #8b0000);
+            color: var(--fg-primary);
+            border: none;
+            padding: 1rem 3rem;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(196, 30, 58, 0.4);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(10, 10, 10, 0.98);
+            z-index: 99;
+            padding: 6rem 2rem;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            color: var(--fg-primary);
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: 700;
+            padding: 1rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--fg-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-container">
+        <div class="nav-inner">
+            <a href="index.html" class="logo">امیرحسین علینژاد </a>
+            <ul class="nav-links">
+                <li><a href="index.html">صفحه اصلی</a></li>
+                <li><a href="goals.html">اهداف و آرزوها</a></li>
+                <li><a href="skills.html" class="active">تخصص‌ها</a></li>
+                <li><a href="gallery.html">گالری</a></li>
+                <li><a href="interests.html">علاقه‌مندی‌ها</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle" aria-label="منو">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">صفحه اصلی</a>
+        <a href="goals.html">اهداف و آرزوها</a>
+        <a href="skills.html">تخصص‌ها</a>
+        <a href="gallery.html">گالری</a>
+        <a href="interests.html">علاقه‌مندی‌ها</a>
+    </div>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <span class="page-label">توانمندی‌ها</span>
+        <h1 class="page-title">تخصص‌ها و مهارت‌ها</h1>
+        <p class="page-desc">مجموعه‌ای از مهارت‌ها و تخصص‌هایی که در طول سال‌ها کسب کرده‌ام.</p>
+    </header>
+
+    <!-- Skills Section -->
+    <main class="skills-section">
+        <div class="skills-categories">
+            <button class="category-btn active" data-category="all">همه</button>
+            <button class="category-btn" data-category="tech">فنی</button>
+            <button class="category-btn" data-category="research">پژوهشی</button>
+            <button class="category-btn" data-category="soft">بین‌فردی</button>
+        </div>
+        <div class="skills-grid" id="skillsGrid">
+            <!-- Skills will be rendered here -->
+        </div>
+    </main>
+
+    <!-- Certifications -->
+    <section class="certifications">
+        <div class="section-header">
+            <span class="section-label">مدرک‌ها</span>
+            <h2 class="section-title">گواهینامه‌ها و افتخارات</h2>
+        </div>
+        <div class="cert-grid" id="certGrid">
+            <!-- Certifications will be rendered here -->
+        </div>
+    </section>
+
+    <!-- Add Skill Form -->
+    <section class="add-skill-section">
+        <div class="add-skill-card">
+            <h3>افزودن مهارت جدید</h3>
+            <form id="skillForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="skillName">نام مهارت</label>
+                        <input type="text" id="skillName" required placeholder="مثال: یادگیری عمیق">
+                    </div>
+                    <div class="form-group">
+                        <label for="skillCategory">دسته‌بندی</label>
+                        <select id="skillCategory">
+                            <option value="tech">فنی</option>
+                            <option value="research">پژوهشی</option>
+                            <option value="soft">بین‌فردی</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="skillDesc">توضیحات</label>
+                    <textarea id="skillDesc" required placeholder="توضیحات مهارت..."></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="skillLevel">سطح (۱۰۰-۰)</label>
+                        <input type="number" id="skillLevel" min="0" max="100" value="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="skillTags">تگ‌ها (با کاما جدا کنید)</label>
+                        <input type="text" id="skillTags" placeholder="پایتون, تنسورفلو">
+                    </div>
+                </div>
+                <button type="submit" class="submit-btn">افزودن مهارت</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="goals.html">اهداف</a>
+            <a href="skills.html">تخصص‌ها</a>
+            <a href="gallery.html">گالری</a>
+            <a href="interests.html">علاقه‌مندی‌ها</a>
+        </div>
+        <p style="color: var(--fg-muted);">تمامی حقوق محفوظ است -  امیرحسین علینژاد 1405</p>
+    </footer>
+
+    <script>
+        // Database Key
+        const DB_KEY = 'personalSiteDB';
+
+        // Default Skills Data
+        const defaultSkills = [
+            {
+                id: 1,
+                name: 'هوش مصنوعی و یادگیری ماشین',
+                level: 95,
+                category: 'tech',
+                desc: 'طراحی و پیاده‌سازی سیستم‌های هوشمند با استفاده از الگوریتم‌های پیشرفته یادگیری ماشین.',
+                tags: ['پایتون', 'تنسورفلو', 'پایتورچ']
+            },
+            {
+                id: 2,
+                name: 'یادگیری عمیق',
+                level: 90,
+                category: 'tech',
+                desc: 'شبکه‌های عصبی کانولوشنی، بازگشتی و ترنسفورمرها برای پردازش تصویر و متن.',
+                tags: ['CNN', 'RNN', 'Transformers']
+            },
+            {
+                id: 3,
+                name: 'پردازش زبان طبیعی',
+                level: 85,
+                category: 'tech',
+                desc: 'تحلیل متن، استخراج اطلاعات و ساخت چت‌بات‌های هوشمند.',
+                tags: ['NLP', 'BERT', 'GPT']
+            },
+            {
+                id: 4,
+                name: 'پژوهش علمی',
+                level: 92,
+                category: 'research',
+                desc: 'نگارش مقالات علمی، تحقیقات میدانی و تحلیل داده‌های پژوهشی.',
+                tags: ['مقاله‌نویسی', 'تحلیل آماری']
+            },
+            {
+                id: 5,
+                name: 'مدیریت پروژه',
+                level: 80,
+                category: 'soft',
+                desc: 'رهبری تیم‌های پژوهشی و مدیریت پروژه‌های بزرگ فناوری.',
+                tags: ['رهبری', 'Agile', 'Scrum']
+            },
+            {
+                id: 6,
+                name: 'آموزش و ارائه',
+                level: 95,
+                category: 'soft',
+                desc: 'تدریس در سطوح مختلف دانشگاهی و برگزاری کارگاه‌های تخصصی.',
+                tags: ['تدریس', 'ارائه']
+            }
+        ];
+
+        // Default Certifications
+        const defaultCerts = [
+            {
+                title: 'دکتری هوش مصنوعی',
+                org: 'دانشگاه تهران',
+                year: '۱۳۹۰'
+            },
+            {
+                title: 'پژوهشگر برتر سال',
+                org: 'وزارت علوم',
+                year: '۱۳۹۵'
+            },
+            {
+                title: 'مدرس نمونه دانشگاه',
+                org: 'دانشگاه شریف',
+                year: '۱۳۹۸'
+            },
+            {
+                title: 'جایزه نوآوری فناوری',
+                org: 'نخبگان ایران',
+                year: '۱۴۰۰'
+            }
+        ];
+
+        // Initialize Database
+        function initDatabase() {
+            let db = localStorage.getItem(DB_KEY);
+            if (!db) {
+                const initialData = {
+                    skills: defaultSkills,
+                    certifications: defaultCerts
+                };
+                localStorage.setItem(DB_KEY, JSON.stringify(initialData));
+                return initialData;
+            }
+            return JSON.parse(db);
+        }
+
+        // Save Database
+        function saveDatabase(data) {
+            localStorage.setItem(DB_KEY, JSON.stringify(data));
+        }
+
+        // Get Skill Level Text
+        function getSkillLevelText(level) {
+            if (level >= 90) return 'پیشرفته';
+            if (level >= 70) return 'پخته';
+            if (level >= 50) return 'متوسط';
+            return 'مبتدی';
+        }
+
+        // Render Skills
+        function renderSkills(category = 'all') {
+            const db = initDatabase();
+            const container = document.getElementById('skillsGrid');
+            
+            const filteredSkills = category === 'all' 
+                ? db.skills 
+                : db.skills.filter(s => s.category === category);
+            
+            container.innerHTML = filteredSkills.map((skill, index) => `
+                <div class="skill-card" data-category="${skill.category}" style="transition-delay: ${index * 100}ms">
+                    <div class="skill-header">
+                        <h3 class="skill-name">${skill.name}</h3>
+                        <span class="skill-level">${getSkillLevelText(skill.level)}</span>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-progress" data-progress="${skill.level}"></div>
+                    </div>
+                    <p class="skill-desc">${skill.desc}</p>
+                    <div class="skill-tags">
+                        ${skill.tags.map(tag => `<span class="skill-tag">${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Trigger animations
+            setTimeout(() => {
+                document.querySelectorAll('.skill-card').forEach(card => {
+                    card.classList.add('visible');
+                });
+                
+                document.querySelectorAll('.skill-progress').forEach(bar => {
+                    bar.style.width = bar.dataset.progress + '%';
+                });
+            }, 100);
+        }
+
+        // Render Certifications
+        function renderCerts() {
+            const db = initDatabase();
+            const container = document.getElementById('certGrid');
+            
+            container.innerHTML = db.certifications.map(cert => `
+                <div class="cert-card">
+                    <div class="cert-icon">
+                        <svg fill="none" viewBox="0 0 24 24" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 18.75h-9m9 0a3 3 0 013 3h-15a3 3 0 013-3m9 0v-3.375c0-.621-.503-1.125-1.125-1.125h-.871M7.5 18.75v-3.375c0-.621.504-1.125 1.125-1.125h.872m5.007 0H9.497m5.007 0a7.454 7.454 0 01-.982-3.172M9.497 14.25a7.454 7.454 0 00.981-3.172M5.25 4.236c-.982.143-1.954.317-2.916.52A6.003 6.003 0 007.73 9.728M5.25 4.236V4.5c0 2.108.966 3.99 2.48 5.228M5.25 4.236V2.721C7.456 2.41 9.71 2.25 12 2.25c2.291 0 4.545.16 6.75.47v1.516M7.73 9.728a6.726 6.726 0 002.748 1.35m8.272-6.842V4.5c0 2.108-.966 3.99-2.48 5.228m2.48-5.492a46.32 46.32 0 012.916.52 6.003 6.003 0 01-5.395 4.972m0 0a6.726 6.726 0 01-2.749 1.35m0 0a6.772 6.772 0 01-3.044 0"/>
+                        </svg>
+                    </div>
+                    <div class="cert-info">
+                        <h4>${cert.title}</h4>
+                        <p>${cert.org} - ${cert.year}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Category Filter
+        function initCategoryFilter() {
+            const buttons = document.querySelectorAll('.category-btn');
+            
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    buttons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    renderSkills(btn.dataset.category);
+                });
+            });
+        }
+
+        // Form Submission
+        function initForm() {
+            const form = document.getElementById('skillForm');
+            
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const db = initDatabase();
+                const newSkill = {
+                    id: Date.now(),
+                    name: document.getElementById('skillName').value,
+                    category: document.getElementById('skillCategory').value,
+                    desc: document.getElementById('skillDesc').value,
+                    level: parseInt(document.getElementById('skillLevel').value) || 50,
+                    tags: document.getElementById('skillTags').value.split(',').map(t => t.trim()).filter(t => t)
+                };
+                
+                db.skills.push(newSkill);
+                saveDatabase(db);
+                form.reset();
+                renderSkills();
+                alert('مهارت با موفقیت اضافه شد!');
+            });
+        }
+
+        // Mobile Menu
+        function initMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const mobileMenu = document.getElementById('mobileMenu');
+            
+            menuToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            initDatabase();
+            renderSkills();
+            renderCerts();
+            initCategoryFilter();
+            initForm();
+            initMobileMenu();
+        });
+    </script>
+</body>
+</html>
